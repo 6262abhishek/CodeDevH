@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeDevH Company Profile</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+      :root {
+        --primary: #1a3a6f;
+        --secondary: #00ced1;
+        --accent: #ff6b35;
+        --light: #f5f7fa;
+        --dark: #333;
+        --gray: #666;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        color: var(--dark);
+        line-height: 1.6;
+        background-color: #fff;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .last-page {
+        min-height: auto;
+        height: auto;
+        padding-bottom: 40px;
+      }
+
+      section {
+        padding: 60px 80px;
+        position: relative;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Montserrat", sans-serif;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 56px;
+        font-weight: 700;
+      }
+
+      h2 {
+        font-size: 36px;
+        font-weight: 600;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      h2::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: var(--secondary);
+      }
+
+      h3 {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: var(--primary);
+      }
+
+      p,
+      li {
+        font-size: 16px;
+        margin-bottom: 15px;
+      }
+
+      ul {
+        margin: 10px 0 20px 20px;
+      }
+
+      .cover {
+        background: linear-gradient(
+            135deg,
+            rgba(26, 58, 111, 0.9),
+            rgba(0, 206, 209, 0.8)
+          ),
+          url("https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80")
+            center/cover;
+        color: #fff;
+        text-align: center;
+        padding: 120px 40px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cover::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA1KSIvPjwvcGF0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+PC9zdmc+");
+        opacity: 0.4;
+      }
+
+      .cover h1 {
+        font-size: 64px;
+        margin-bottom: 15px;
+        color: #fff;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .cover h2 {
+        font-size: 32px;
+        margin-bottom: 50px;
+        color: #fff;
+        position: relative;
+        z-index: 1;
+        font-weight: 500;
+      }
+
+      .highlight {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 40px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .highlight div {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        color: #fff;
+        padding: 25px 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        width: 220px;
+        transition: transform 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .highlight div:hover {
+        transform: translateY(-5px);
+      }
+
+      .highlight div i {
+        font-size: 36px;
+        margin-bottom: 15px;
+        color: var(--accent);
+      }
+
+      .highlight div h4 {
+        color: #fff;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 0;
+      }
+
+      .contact {
+        margin-top: 60px;
+        font-size: 18px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .contact p {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+
+      .contact i {
+        margin-right: 10px;
+        color: var(--accent);
+      }
+
+      .metrics {
+        display: flex;
+        gap: 40px;
+        margin-top: 40px;
+      }
+
+      .metrics div {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 40px 20px;
+        border-radius: 16px;
+        text-align: center;
+        flex: 1;
+        box-shadow: 0 10px 30px rgba(26, 58, 111, 0.15);
+        transition: transform 0.3s ease;
+      }
+
+      .metrics div:hover {
+        transform: translateY(-5px);
+      }
+
+      .metrics div strong {
+        font-size: 48px;
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .metrics div span {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      .programs,
+      .courses {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        padding: 25px;
+        transition: all 0.3s ease;
+        border-top: 4px solid var(--secondary);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(
+          135deg,
+          transparent 50%,
+          rgba(0, 206, 209, 0.1) 50%
+        );
+        border-radius: 0 0 0 100%;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .card h3 {
+        color: var(--primary);
+        margin-bottom: 15px;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+      }
+
+      .card h3 i {
+        margin-right: 10px;
+        color: var(--secondary);
+        font-size: 24px;
+      }
+
+      .card p {
+        color: var(--gray);
+        margin-bottom: 0;
+      }
+
+      .card.popular {
+        border-top: 4px solid var(--accent);
+      }
+
+      .card.popular::after {
+        content: "Most Popular";
+        position: absolute;
+        top: 15px;
+        right: -30px;
+        background: var(--accent);
+        color: white;
+        padding: 5px 30px;
+        font-size: 12px;
+        font-weight: 600;
+        transform: rotate(45deg);
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .gallery-item {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        height: 250px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+
+      .gallery-item::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+      }
+
+      .gallery-caption {
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        color: white;
+        font-weight: 600;
+        z-index: 1;
+      }
+
+      .reviews {
+        margin-top: 40px;
+      }
+
+      .review-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+
+      .review-card::before {
+        content: '"';
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 80px;
+        color: var(--secondary);
+        opacity: 0.2;
+        font-family: Georgia, serif;
+        line-height: 1;
+      }
+
+      .review-text {
+        margin-left: 30px;
+        font-style: italic;
+        color: var(--gray);
+        margin-bottom: 20px;
+      }
+
+      .review-author {
+        display: flex;
+        align-items: center;
+        margin-left: 30px;
+      }
+
+      .review-author .avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .review-author .name {
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      .review-rating {
+        color: var(--accent);
+        margin-left: auto;
+      }
+
+      .footer {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: #fff;
+        text-align: center;
+        padding: 60px 40px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA1KSIvPjwvcGF0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+PC9zdmc+");
+        opacity: 0.2;
+      }
+
+      .footer h2 {
+        color: #fff;
+        font-size: 36px;
+        margin-bottom: 30px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .footer h2::after {
+        background: var(--accent);
+      }
+
+      .footer-contact {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 30px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .footer-contact-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-contact-item i {
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: var(--accent);
+      }
+
+      .footer-contact-item span {
+        font-weight: 500;
+      }
+
+      .btn {
+        display: inline-block;
+        background: var(--accent);
+        color: white;
+        padding: 15px 35px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 30px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        position: relative;
+        z-index: 1;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: #e55a2b;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+      /* Action Buttons */
+      .action-buttons {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        z-index: 1000;
+      }
+
+      .home-btn {
+        background: var(--secondary);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 5px 15px rgba(0, 206, 209, 0.3);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .home-btn:hover {
+        background: #00b8bc;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 206, 209, 0.4);
+        color: white;
+      }
+
+      .download-btn {
+        background: var(--primary);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 5px 15px rgba(26, 58, 111, 0.3);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .download-btn:hover {
+        background: #152d5a;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(26, 58, 111, 0.4);
+      }
+
+      /* Print styles for proper page breaks */
+      @media print {
+        body {
+          margin: 0;
+          background: none;
+        }
+
+        .page {
+          box-shadow: none;
+          width: 100%;
+          height: 297mm;
+          page-break-after: always;
+        }
+
+        .page:last-child {
+          page-break-after: auto;
+        }
+
+        .action-buttons {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Page 1: Cover -->
+    <div class="page" id="page1">
+      <section class="cover">
+        <h1>CodeDevH</h1>
+        <h2>Empowering Your Tech Career</h2>
+        <div class="highlight">
+          <div>
+            <i class="fas fa-user-tie"></i>
+            <h4>Experienced Mentors</h4>
+          </div>
+          <div>
+            <i class="fas fa-laptop-code"></i>
+            <h4>Hands-on Platform</h4>
+          </div>
+          <div>
+            <i class="fas fa-calendar-alt"></i>
+            <h4>Workshops</h4>
+          </div>
+          <div>
+            <i class="fas fa-briefcase"></i>
+            <h4>Placement Support</h4>
+          </div>
+        </div>
+        <div class="contact">
+          <p><i class="fas fa-phone"></i> +91 91319 72687</p>
+          <p><i class="fas fa-envelope"></i> info@codedevh.com</p>
+          <p><i class="fas fa-globe"></i> www.codedevh.com</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 2: About Us -->
+    <div class="page" id="page2">
+      <section>
+        <h2>About Us</h2>
+        <p>
+          CodeDevH is a dedicated upskilling platform committed to helping
+          students and professionals advance their careers. Our mission is to
+          provide tailored learning experiences and valuable career guidance for
+          individuals aiming to excel in top-tier technology companies and
+          growing startups.
+        </p>
+
+        <h3>What We Do?</h3>
+        <ul>
+          <li>
+            <strong>On-Campus Training</strong> - We offer placement-oriented
+            training with live interactive sessions and coding challenges, led
+            by industry experts.
+          </li>
+          <li>
+            <strong>Faculty Programs</strong> - Our Faculty Development Programs
+            are designed to deliver the latest technology and innovations.
+          </li>
+          <li>
+            <strong>Pre-Placement Tests</strong> - We conduct pre-placement
+            training, resume preparation, and mock interviews to get you
+            interview-ready.
+          </li>
+          <li>
+            <strong>Hackathons</strong> - We organize coding hackathons and
+            provide internship opportunities to help you build your portfolio.
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Page 3: Key Metrics -->
+    <div class="page" id="page3">
+      <section>
+        <h2>Our Impact</h2>
+        <p>
+          At CodeDevH, we believe in bridging the gap between academic learning
+          and industry demands. We provide comprehensive training to ensure
+          students are fully prepared for today's tech landscape, interviews,
+          and future career opportunities.
+        </p>
+
+        <div class="metrics">
+          <div>
+            <strong>10+</strong>
+            <span>Partner Colleges</span>
+          </div>
+          <div>
+            <strong>20,000+</strong>
+            <span>Students Upskilled</span>
+          </div>
+        </div>
+
+        <div class="metrics" style="margin-top: 30px">
+          <div>
+            <strong>100+</strong>
+            <span>Placement Partners</span>
+          </div>
+          <div>
+            <strong>95%</strong>
+            <span>Success Rate</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 4: Programs -->
+    <div class="page" id="page4">
+      <section>
+        <h2>Industry-Ready Bootcamp</h2>
+        <p>
+          Our bootcamp program is designed to get you career-ready with a focus
+          on DSA, Cloud Computing, Mock Interviews, Projects & Practical
+          Application, and Generative AI.
+        </p>
+
+        <div class="programs">
+          <div class="card">
+            <h3><i class="fas fa-code"></i>6-Day Foundations</h3>
+            <p>
+              Basics of programming language, problem-solving overview, and
+              coding assessments.
+            </p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-laptop-code"></i>10-Day Hackathon</h3>
+            <p>
+              Tech stack overview (Java/Python/MERN) and live project
+              development and review.
+            </p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-sitemap"></i>12-Day Bootcamp</h3>
+            <p>
+              Intermediate to advanced DSA, company-specific preparation, and
+              daily problem-solving.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 5: Programs Continued -->
+    <div class="page" id="page5">
+      <section>
+        <div class="programs">
+          <div class="card popular">
+            <h3><i class="fas fa-graduation-cap"></i>50-Day Training</h3>
+            <p>
+              DSA from basics to advanced, CS Fundamentals, project development,
+              and interview tips.
+            </p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-user-tie"></i>60-Day Mastery</h3>
+            <p>
+              All features of the Comprehensive Training plus 1:1 Mock
+              Interviews and detailed company-specific training.
+            </p>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 40px">Our Learning Platform</h2>
+        <p>
+          Our platform provides a seamless learning experience with features
+          designed for your success.
+        </p>
+
+        <div class="programs">
+          <div class="card">
+            <h3><i class="fas fa-code"></i>Coding Assessments</h3>
+            <p>
+              Practice coding challenges with real-time feedback and performance
+              tracking.
+            </p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-tasks"></i>MCQ Assessments</h3>
+            <p>
+              Test your knowledge with our comprehensive multiple-choice
+              question assessments.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 6: Platform Features -->
+    <div class="page" id="page6">
+      <section>
+        <div class="programs">
+          <div class="card">
+            <h3><i class="fas fa-chart-line"></i>Customized Reports</h3>
+            <p>
+              Detailed analytics and reports to track your progress and identify
+              improvement areas.
+            </p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-trophy"></i>Leaderboard</h3>
+            <p>
+              Compete with peers and track your ranking on our performance
+              leaderboard.
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 40px">Platform Features For:</h3>
+        <div class="programs">
+          <div class="card">
+            <h3><i class="fas fa-user-graduate"></i>Students</h3>
+            <p>
+              Enrolled Courses & Daily Classes, Coding and MCQ Practice, Resume
+              Building & Job Application, Interview Preparation.
+            </p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-chalkboard-teacher"></i>Faculty</h3>
+            <p>
+              Track Student Performance, Manage Course Curriculum, Access
+              Assessment Reports.
+            </p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-user-cog"></i>Admin</h3>
+            <p>
+              Course and Assessment Management, Student Management, Question
+              Library.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 7: Partnerships -->
+    <div class="page" id="page7">
+      <section>
+        <h2>Partnerships</h2>
+
+        <h3>Trusted By</h3>
+        <div class="programs">
+          <div class="card">
+            <h3>NIMS University</h3>
+            <p>Premium educational partner for advanced tech programs</p>
+          </div>
+          <div class="card">
+            <h3>Lovely Professional University</h3>
+            <p>Collaborative training and placement programs</p>
+          </div>
+          <div class="card">
+            <h3>Jain (Deemed-to-be University)</h3>
+            <p>Industry-academia partnership for skill development</p>
+          </div>
+          <div class="card">
+            <h3>Sri Krishna College of Technology</h3>
+            <p>Campus recruitment and training initiatives</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 8: Partnerships Continued -->
+    <div class="page" id="page8">
+      <section>
+        <h3>Leading Placement Partners</h3>
+        <div class="programs">
+          <div class="card">
+            <h3>Adani</h3>
+            <p>Fortune 500 conglomerate with diverse tech opportunities</p>
+          </div>
+          <div class="card">
+            <h3>CoinDCX</h3>
+            <p>India's largest cryptocurrency exchange platform</p>
+          </div>
+          <div class="card">
+            <h3>Snapdeal</h3>
+            <p>Leading e-commerce platform with tech innovation</p>
+          </div>
+          <div class="card">
+            <h3>100+ More</h3>
+            <p>Extensive network of placement partners across industries</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 40px">Our Top Courses</h2>
+        <div class="courses">
+          <div class="card">
+            <h3>
+              <i class="fas fa-sitemap"></i>Mastering DSA with Domain
+              Specialization
+            </h3>
+            <p>
+              Comprehensive data structures and algorithms training with
+              specialization in your domain of choice.
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              <i class="fas fa-chart-bar"></i>Mastering Data Science with
+              Generative AI
+            </h3>
+            <p>
+              Advanced data science techniques with cutting-edge generative AI
+              applications and implementations.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 9: Courses Continued -->
+    <div class="page" id="page9">
+      <section>
+        <div class="courses">
+          <div class="card">
+            <h3>
+              <i class="fab fa-java"></i>Java Full Stack with Live Projects
+            </h3>
+            <p>
+              End-to-end Java development with hands-on projects and real-world
+              applications.
+            </p>
+          </div>
+          <div class="card">
+            <h3><i class="fab fa-js"></i>MERN Stack with Live Projects</h3>
+            <p>
+              Complete MERN stack development with MongoDB, Express, React, and
+              Node.js.
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              <i class="fas fa-users"></i>Personality Development / Soft Skills
+            </h3>
+            <p>
+              Enhance your communication, leadership, and interpersonal skills
+              for career growth.
+            </p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-comments"></i>Interview Preparation</h3>
+            <p>
+              Comprehensive interview preparation with mock interviews and
+              company-specific guidance.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 10: Reviews -->
+    <div class="page" id="page10">
+      <section>
+        <h2>Learner Reviews</h2>
+
+        <div class="reviews">
+          <div class="review-card">
+            <p class="review-text">
+              "The tutors are really supportive and the concepts they cover for
+              DSA are very useful for cracking interviews. I got placed in my
+              dream company thanks to CodeDevH!"
+            </p>
+            <div class="review-author">
+              <div class="avatar">AK</div>
+              <div class="name">Amit Kumar</div>
+              <div class="review-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-text">
+              "I had a great experience with CodeDevH's online platform. The
+              user interface is intuitive, making it easy to navigate through
+              the courses and access the learning materials. The video lectures
+              were clear and engaging, keeping me motivated throughout my
+              learning journey."
+            </p>
+            <div class="review-author">
+              <div class="avatar">PS</div>
+              <div class="name">Priya Sharma</div>
+              <div class="review-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Page 11: Gallery -->
+    <div class="page" id="page11">
+      <section>
+        <h2>Event Gallery</h2>
+        <p>
+          A visual gallery showcasing our dynamic on-campus events, coding
+          hackathons, and interactive training sessions.
+        </p>
+
+        <div class="gallery">
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+              alt="Coding Workshop"
+            />
+            <div class="gallery-caption">Coding Workshop</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+              alt="Tech Conference"
+            />
+            <div class="gallery-caption">Tech Conference</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+              alt="Hackathon"
+            />
+            <div class="gallery-caption">Annual Hackathon</div>
+          </div>
+        </div>
+
+        <div class="gallery" style="margin-top: 25px">
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+              alt="Campus Training"
+            />
+            <div class="gallery-caption">Campus Training</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+              alt="Student Project"
+            />
+            <div class="gallery-caption">Student Project Showcase</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+              alt="Placement Drive"
+            />
+            <div class="gallery-caption">Placement Drive</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Back Cover -->
+    <div class="page last-page" id="page12">
+      <div class="footer">
+        <h2>Let's Build Your Future Together</h2>
+        <p>
+          Join thousands of students who have transformed their careers with
+          CodeDevH
+        </p>
+
+        <a href="#" class="btn">Get Started Today</a>
+
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+91 91319 72687</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>info@codedevh.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-globe"></i>
+            <span>www.codedevh.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <a href="index.html" class="home-btn">
+        <i class="fas fa-home"></i>
+        <span>Home Page</span>
+      </a>
+      <div class="download-btn" onclick="downloadPDF()">
+        <i class="fas fa-download"></i>
+        <span>Download PDF</span>
+      </div>
+    </div>
+
+    <script>
+      function downloadPDF() {
+        // Hide the action buttons
+        document.querySelector(".action-buttons").style.display = "none";
+
+        // Set up PDF options
+        const element = document.body;
+        const opt = {
+          margin: 0,
+          filename: "CodeDevH_Brochure.pdf",
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            letterRendering: true,
+          },
+          jsPDF: {
+            unit: "mm",
+            format: "a4",
+            orientation: "portrait",
+            compress: true,
+          },
+          pagebreak: { mode: ["avoid-all", "css", "legacy"] },
+        };
+
+        // Generate and download the PDF
+        html2pdf()
+          .set(opt)
+          .from(element)
+          .save()
+          .then(() => {
+            // Show the action buttons again after PDF is generated
+            document.querySelector(".action-buttons").style.display = "flex";
+          });
+      }
+    </script>
+  </body>
+</html>
